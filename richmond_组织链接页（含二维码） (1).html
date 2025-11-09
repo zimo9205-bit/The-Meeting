@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Richmond Community & Advocacy Directory</title>
+  <meta name="description" content="A curated, elegant directory of Richmond-area community and advocacy organizations with search, quick actions, and QR sharing." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    /* Premium, editorial-inspired aesthetic */
+    :root{
+      --bg:#fafafa;
+      --ink:#0b1320;
+      --muted:#667085;
+      --line:#e6e9ef;
+      --panel:#ffffff;
+      --soft:#f5f7fb;
+      --accent:#3a7bd5;           /* royal blue */
+      --accent-2:#00d2ff;          /* cyan */
+      --radius:16px;
+    }
+    @media (prefers-color-scheme: dark){
+      :root{
+        --bg:#0a0c10;
+        --ink:#e6e9ef;
+        --muted:#98a2b3;
+        --line:#1b2430;
+        --panel:#0e121a;
+        --soft:#0c111b;
+        --accent:#6ea8ff;
+        --accent-2:#70e1f5;
+      }
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; background:radial-gradient(1200px 700px at 80% -10%, var(--soft) 0%, var(--bg) 55%), var(--bg);
+      color:var(--ink);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans";
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    }
+    .wrap{ max-width:1100px; margin:0 auto; padding:40px 20px 56px; }
+
+    /* Header */
+    header{ display:grid; grid-template-columns:1fr; gap:16px; margin-bottom:18px; }
+    .brand{ display:flex; align-items:center; gap:12px; }
+    .mark{ width:44px; height:44px; border-radius:12px; position:relative; overflow:hidden; border:1px solid var(--line); background:linear-gradient(135deg, var(--panel), var(--soft)); }
+    .mark::after{ content:""; position:absolute; inset:0; background:conic-gradient(from 120deg, var(--accent), var(--accent-2), var(--accent)); mix-blend-mode:multiply; opacity:.25; }
+    h1{ font-family: "DM Serif Display", serif; font-size:36px; line-height:1.15; letter-spacing:.2px; margin:0; }
+    .sub{ color:var(--muted); font-size:15px; }
+
+    /* Tools */
+    .toolbar{ display:flex; flex-wrap:wrap; gap:12px; margin-top:6px; }
+    .input{ flex:1; min-width:260px; background:var(--panel); border:1px solid var(--line); color:inherit; padding:12px 14px; border-radius:12px; outline:none; box-shadow:0 1px 0 #00000008; }
+    .input:focus{ border-color:#c7d2fe; box-shadow:0 0 0 4px #c7d2fe40; }
+    .btn{ background:var(--panel); border:1px solid var(--line); color:inherit; padding:10px 14px; border-radius:12px; cursor:pointer; transition:transform .06s ease, border-color .2s ease; }
+    .btn:hover{ border-color:#cbd5e1; transform:translateY(-1px); }
+
+    /* Cards */
+    .grid{ display:grid; grid-template-columns:repeat(1, minmax(0,1fr)); gap:14px; margin-top:12px; }
+    @media(min-width:760px){ .grid{ grid-template-columns:repeat(2, minmax(0,1fr)); } }
+    .card{ position:relative; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:18px; overflow:hidden; }
+    .card::before{ content:""; position:absolute; inset:0; background:linear-gradient(120deg, transparent 0%, transparent 55%, #3a7bd5 80%, #00d2ff 100%); opacity:.06; pointer-events:none; }
+    .name{ font-weight:600; font-size:17px; letter-spacing:.2px; }
+    .actions{ display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+    .link{ text-decoration:none; color:var(--panel); background:linear-gradient(90deg, var(--accent), var(--accent-2)); padding:9px 12px; border-radius:10px; border:1px solid transparent; display:inline-flex; align-items:center; gap:8px; }
+    .ghost{ background:var(--panel); color:var(--ink); border:1px solid var(--line); padding:9px 12px; border-radius:10px; }
+    .ghost:hover{ border-color:#cbd5e1; }
+
+    /* QR Section */
+    .qrwrap{ margin-top:28px; display:grid; grid-template-columns:1fr; gap:18px; align-items:start; }
+    @media(min-width:980px){ .qrwrap{ grid-template-columns: 380px 1fr; } }
+    .panel{ background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:18px; }
+    .panel h3{ font-family: "DM Serif Display", serif; margin:0 0 8px; font-size:22px; }
+    .hint{ color:var(--muted); font-size:14px; line-height:1.7; }
+    .qrbox{ display:flex; flex-direction:column; align-items:center; gap:12px; }
+    .qrcanvas{ background:white; padding:14px; border-radius:14px; border:1px solid #e5e7eb; }
+
+    footer{ margin-top:36px; color:var(--muted); font-size:13px; text-align:center; }
+    .pill{ font-size:12px; padding:4px 10px; border-radius:999px; background:var(--soft); border:1px solid var(--line); color:var(--muted); }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha512-M6w8L7YQ9lJq8Yp2v9QqH9zq5v8TgQeZ2lRjR2y6lAqK9D9xQF8x5oE4qH3z0k9tA5eH8nOeG6oY9B0wM8N6A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="mark" aria-hidden="true"></div>
+        <div>
+          <h1>Richmond Community & Advocacy Directory</h1>
+          <div class="sub">A clean, high‑end directory for classes, events, and handouts. Searchable, mobile‑friendly, with one‑click QR sharing. <span class="pill">Refined UI</span></div>
+        </div>
+      </div>
+      <div class="toolbar">
+        <input id="search" class="input" placeholder="Search organizations… (e.g., Legal Aid, Peace Education)" />
+        <button class="btn" id="resetBtn">Clear</button>
+      </div>
+    </header>
+
+    <section class="grid" id="list"></section>
+
+    <section class="qrwrap">
+      <div class="panel">
+        <h3>Share via QR</h3>
+        <div class="hint">After you publish this page, paste the live URL here, generate the QR code, then download a print‑ready PNG.</div>
+        <div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap;">
+          <input id="siteUrl" class="input" style="flex:1; min-width:280px;" placeholder="Target URL (e.g., https://your-domain.example/richmond-directory)" />
+          <button class="btn" id="makeQr">Generate QR</button>
+          <button class="btn" id="dlQr" disabled>Download PNG</button>
+        </div>
+      </div>
+      <div class="panel qrbox">
+        <div id="qr" class="qrcanvas" aria-label="QR preview area"></div>
+        <div class="hint">Tip: use on posters, slides, or table tents.</div>
+      </div>
+    </section>
+
+    <footer>
+      Curated from your submitted links. To add groups or sections, edit the data block below.
+    </footer>
+  </div>
+
+  <script>
+    // 1) Data source
+    const DATA = [
+      { name: 'Initiatives of Change USA', url: 'https://us.iofc.org/' },
+      { name: 'Sacred Heart Community Center', url: 'https://shcrichmond.org/' },
+      { name: 'Legal Aid Justice Center', url: 'https://www.justice4all.org/' },
+      { name: 'New Virginia Majority', url: 'https://www.newvirginiamajority.org/' },
+      { name: 'Richmond Peace Education Center', url: 'https://www.rpec.org/' },
+      { name: 'RISE for Youth', url: 'https://www.riseforyouth.org/' },
+      { name: 'Kinfolk Community Empowerment Center', url: 'https://www.facebook.com/share/1D3i9V4631/' },
+      { name: 'Drums No Guns', url: 'https://www.rambhagat.com/drums-no-guns' },
+      { name: 'The Virginia Defenders for Freedom, Justice, and Equality', url: 'https://virginiadefender.org/' },
+      { name: 'Richmond Chapter of the Association of Black Social Workers', url: 'https://www.richmondabsw.org/' }
+    ];
+
+    // 2) Render cards
+    const list = document.getElementById('list');
+    function iconExternal(){
+      return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M14 3h7v7" stroke="currentColor" stroke-width="1.5"/><path d="M21 3l-9 9" stroke="currentColor" stroke-width="1.5"/><path d="M21 14v6H3V3h6" stroke="currentColor" stroke-width="1.5"/></svg>`;
+    }
+    function render(items){
+      list.innerHTML = items.map(item => `
+        <article class="card">
+          <div class="name">${item.name}</div>
+          <div class="actions">
+            <a class="link" href="${item.url}" target="_blank" rel="noopener">Visit site ${iconExternal()}</a>
+            <button class="ghost copy" data-url="${item.url}">Copy link</button>
+          </div>
+        </article>
+      `).join('');
+    }
+    render(DATA);
+
+    // 3) Search
+    const search = document.getElementById('search');
+    const resetBtn = document.getElementById('resetBtn');
+    function doFilter(){
+      const q = search.value.trim().toLowerCase();
+      const filtered = !q ? DATA : DATA.filter(i => i.name.toLowerCase().includes(q));
+      render(filtered);
+    }
+    search.addEventListener('input', doFilter);
+    resetBtn.addEventListener('click', ()=>{ search.value=''; doFilter(); search.focus(); });
+
+    // 4) Copy
+    list.addEventListener('click', (e)=>{
+      const btn = e.target.closest('button.copy');
+      if(!btn) return;
+      const u = btn.getAttribute('data-url');
+      navigator.clipboard.writeText(u).then(()=>{
+        const prev = btn.textContent; btn.textContent = 'Copied';
+        setTimeout(()=> btn.textContent = prev, 1200);
+      }).catch(()=>{
+        alert('Copy failed. Link: '+u);
+      });
+    });
+
+    // 5) QR
+    const qrBox = document.getElementById('qr');
+    const makeBtn = document.getElementById('makeQr');
+    const dlBtn = document.getElementById('dlQr');
+    const siteUrl = document.getElementById('siteUrl');
+    let qr;
+
+    function makeQR(text){
+      qrBox.innerHTML='';
+      qr = new QRCode(qrBox, { text, width: 300, height: 300, correctLevel: QRCode.CorrectLevel.H });
+      setTimeout(()=> dlBtn.disabled = false, 100);
+    }
+
+    makeBtn.addEventListener('click', ()=>{
+      const url = siteUrl.value.trim();
+      if(!url){ alert('Please enter the published page URL first.'); return; }
+      try { new URL(url); } catch(e){ alert('This does not look like a valid URL (use https://…)'); return; }
+      makeQR(url);
+    });
+
+    dlBtn.addEventListener('click', ()=>{
+      const img = qrBox.querySelector('img');
+      const cvs = qrBox.querySelector('canvas');
+      let dataURL;
+      if(img){
+        const c = document.createElement('canvas');
+        c.width = img.naturalWidth; c.height = img.naturalHeight;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0,0,c.width,c.height);
+        ctx.drawImage(img, 0, 0);
+        dataURL = c.toDataURL('image/png');
+      } else if(cvs) {
+        dataURL = cvs.toDataURL('image/png');
+      } else { alert('Generate a QR first.'); return; }
+      const a = document.createElement('a');
+      a.href = dataURL; a.download = 'richmond-directory-qr.png'; a.click();
+    });
+  </script>
+</body>
+</html>
